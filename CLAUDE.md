@@ -21,3 +21,12 @@ App nativo SwiftUI + AVFoundation para astrofotografia com iPhone no telescópio
 - Lente nova = faixas novas: reaplicar ajustes já limitados (feito em `attach`).
 - Swift 5 (sem concorrência estrita); estado da sessão só na fila `astrocam.session`.
 - iPhone em iOS 27.2 → Xcode 27.2 (exige macOS 26.6+). Conta gratuita: app expira em 7 dias.
+
+## Renovação automática (conta gratuita)
+- `bash tools/renew.sh --setup` copia projeto+script para `~/Library/Application Support/astrocam-renew` (o launchd não lê
+  ~/Documents) e agenda `com.luisferreira.astrocam-renew` (verifica a cada 2 h; renova quando a última tem ≥ 6 dias).
+- A renovação APAGA o perfil do app antes de compilar: senão o Xcode reaproveita o perfil antigo e a validade não muda.
+- `make install` roda `renew.sh --sync` para a cópia acompanhar o código. Forçar: `.../astrocam-renew/renew.sh --force`.
+- Log e falhas: `~/Library/Application Support/astrocam-renew/renew.log` (+ notificação no Mac).
+- Escolha do aparelho filtra `physical` (o simulador aparece em `devicectl list devices`).
+- Desligar: `launchctl bootout gui/$(id -u)/com.luisferreira.astrocam-renew`.
