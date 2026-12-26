@@ -1,0 +1,31 @@
+name: AstroCam
+options:
+  bundleIdPrefix: com.luisferreira
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+targets:
+  AstroCam:
+    type: application
+    platform: iOS
+    sources: [AstroCam]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.luisferreira.astrocam
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_CFBundleDisplayName: AstroCam
+        INFOPLIST_KEY_NSCameraUsageDescription: "O AstroCam usa a câmera para fotografar pelo telescópio."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "O AstroCam salva suas fotos astronômicas no app Fotos."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark

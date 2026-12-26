@@ -1,0 +1,3 @@
+// Ajustes comuns. O Team ID fica em Config/Local.xcconfig (fora do git):
+//   DEVELOPMENT_TEAM = XXXXXXXXXX
+#include? "Local.xcconfig"
