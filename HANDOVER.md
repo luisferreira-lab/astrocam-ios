@@ -5,7 +5,7 @@ App nativo para fotografar pelo telescópio com controles que o Safari não dá 
 Decisão (2026-12-26): migrar do PWA para nativo; PWA segue no ar como reserva.
 
 ## Fases
-1. **Câmera (escrita, NÃO compilada ainda):** lente física travada, exposição/ISO manuais (slider log, faixas reais),
+1. **Câmera (compilada e instalada no iPhone em 2026-12-26; falta teste noturno):** lente física travada, exposição/ISO manuais (slider log, faixas reais),
    formato de exposição mais longa, foco manual com ajuste fino e posição salva por lente, WB por temperatura/matiz,
    histograma, nitidez, lupa 1:1, retícula, modo vermelho, tela acesa, disparo por volume/timer, sequência de N fotos
    com intervalo, salvar HEIC no Fotos, diagnóstico por lente (faixas, formatos, RAW/ProRAW).
@@ -21,4 +21,5 @@ Decisão (2026-12-26): migrar do PWA para nativo; PWA segue no ar como reserva.
 - Botão de volume dispara; sequência de 10 fotos salva 10 fotos.
 
 ## Estado / próximos passos
-- Aguardando Xcode instalado + Apple ID + iPhone no cabo → `make build`, criar `Config/Local.xcconfig`, `make install`.
+- Xcode 27.3 instalado; Personal Team (conta gratuita, app expira em 7 dias → `make install` de novo).
+- Próximo: teste noturno dos critérios acima + ler o Diagnóstico (faixas reais, RAW/ProRAW) para planejar a fase 2.
