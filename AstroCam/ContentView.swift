@@ -59,6 +59,8 @@ struct ContentView: View {
                 ForEach(camera.lenses) { Text($0.name).tag($0.id) }
             }
             .pickerStyle(.menu)
+            .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, 6)
             .background(.black.opacity(0.5), in: Capsule())
             Spacer()
