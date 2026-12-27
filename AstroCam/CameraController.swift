@@ -41,6 +41,9 @@ final class CameraController: NSObject, ObservableObject {
     @Published var focusLockSupported = false
     @Published var wbLockSupported = false
     @Published var photoSize = ""
+    /// Campo de visão do lado longo do formato ativo (vertical na tela em retrato) e lado curto / longo.
+    @Published var fieldOfView = 0.0
+    @Published var sensorAspect = 0.75
 
     // Ajustes (a UI escreve aqui e chama apply())
     @Published var settings = ManualSettings()
@@ -106,6 +109,7 @@ final class CameraController: NSObject, ObservableObject {
             self.configured = true
             self.session.startRunning()
             self.publish { $0.lenses = infos; $0.status = "" }
+            self.publishFieldOfView()
             self.refreshDiagnostics()
         }
     }
@@ -127,6 +131,7 @@ final class CameraController: NSObject, ObservableObject {
             self.session.beginConfiguration()
             self.attach(dev)
             self.session.commitConfiguration()
+            self.publishFieldOfView()
             self.refreshDiagnostics()
         }
     }
@@ -138,6 +143,7 @@ final class CameraController: NSObject, ObservableObject {
             self.session.beginConfiguration()
             self.attach(dev, force: true)
             self.session.commitConfiguration()
+            self.publishFieldOfView()
             self.refreshDiagnostics()
         }
     }
@@ -208,6 +214,16 @@ final class CameraController: NSObject, ObservableObject {
             $0.bestSharpness = 0
         }
         applyOnQueue(settingsToApply)
+    }
+
+    /// Chamar na fila da sessão, depois de commitConfiguration (o formato ativo já está definido).
+    private func publishFieldOfView() {
+        guard let d = device else { return }
+        let f = d.activeFormat
+        let fov = Double(d.isGeometricDistortionCorrectionEnabled ? f.geometricDistortionCorrectedVideoFieldOfView : f.videoFieldOfView)
+        let dims = CMVideoFormatDescriptionGetDimensions(f.formatDescription)
+        let aspect = Double(min(dims.width, dims.height)) / Double(max(1, max(dims.width, dims.height)))
+        publish { $0.fieldOfView = fov; $0.sensorAspect = aspect }
     }
 
     private var snapshot = ManualSettings()

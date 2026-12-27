@@ -21,6 +21,7 @@ App para fotografar pelo telescópio com o iPhone, com a lente travada (sem a tr
 - **Sequência de N fotos** com intervalo entre elas.
 - **Fotos em resolução máxima** da lente, salvas no app Fotos.
 - **Tela de diagnóstico** com as faixas e formatos suportados por cada lente.
+- **Nomes dos astros** (liga/desliga): estrelas, planetas, Lua, objetos Messier e constelações sobre a imagem, posicionados por GPS, bússola e giroscópio. A precisão é de alguns graus: serve para o celular apontado ao céu, não para a ocular do telescópio.
 
 ## Prints
 
@@ -64,8 +65,9 @@ Com Apple ID gratuito, o app expira em 7 dias. O `tools/renew.sh --setup` agenda
 
 - **Fase 2:** captura RAW/DNG e dark frames.
 - **Fase 3:** empilhamento e tratamento de imagens no próprio aparelho.
-- **Em desenvolvimento:** nomes de estrelas, planetas e constelações sobre a imagem.
 
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+Código: MIT. Veja [LICENSE](LICENSE).
+
+Dados astronômicos em `AstroCam/Resources/` (derivados do [HYG Database](https://codeberg.org/astronexus/hyg) e do [OpenNGC](https://github.com/mattiaverga/OpenNGC)): CC BY-SA 4.0. Fontes e transformações em [DATA_LICENSES.md](AstroCam/Resources/DATA_LICENSES.md).

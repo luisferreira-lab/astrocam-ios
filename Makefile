@@ -2,7 +2,7 @@
 export DEVELOPER_DIR ?= /Applications/Xcode.app/Contents/Developer
 .PHONY: check gen build install
 check:            ## testa a lógica pura no Mac (não precisa de Xcode)
-	@mkdir -p build && DEVELOPER_DIR= swiftc -O AstroCam/CameraMath.swift Tests/main.swift -o build/mathtests && ./build/mathtests
+	@mkdir -p build && DEVELOPER_DIR= swiftc -O AstroCam/CameraMath.swift AstroCam/SkyMath.swift Tests/main.swift -o build/mathtests && ./build/mathtests
 gen:              ## gera AstroCam.xcodeproj a partir de project.yml
 	xcodegen generate
 build: check gen  ## compila para iPhone sem assinar

@@ -20,6 +20,9 @@ Decisão (2026-12-26): migrar do PWA para nativo; PWA segue no ar como reserva.
 - Foco travado não "caça"; posição volta ao reabrir.
 - Botão de volume dispara; sequência de 10 fotos salva 10 fotos.
 
+## Nomes dos astros (2026-12-26)
+Modo por sensores implementado (Sonnet) e dados (Haiku); compilado e instalado. Falta conferir no céu se os rótulos caem a poucos graus. Plate solving (modo pela foto) fica para depois.
+
 ## Estado / próximos passos
 - Xcode 27.3 instalado; Personal Team (conta gratuita, app expira em 7 dias → `make install` de novo).
 - Próximo: teste noturno dos critérios acima + ler o Diagnóstico (faixas reais, RAW/ProRAW) para planejar a fase 2.

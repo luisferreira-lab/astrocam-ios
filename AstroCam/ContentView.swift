@@ -15,6 +15,10 @@ struct ContentView: View {
     @AppStorage("delay") private var delay = 3
     @AppStorage("count") private var count = 1
     @AppStorage("interval") private var interval = 1.0
+    @AppStorage("skyNames") private var skyNames = false
+    @Environment(\.scenePhase) private var phase
+    // @State (e não @StateObject): só as subviews observam os ~30 Hz dos sensores.
+    @State private var sky = SkyOverlay()
     @State private var panel = Panel.exposure
     @State private var showDiag = false
     @State private var countdown = 0
@@ -27,6 +31,10 @@ struct ContentView: View {
                 .clipped()
                 .ignoresSafeArea()
             ReticleView(style: ReticleStyle(rawValue: reticle) ?? .circles).ignoresSafeArea()
+            if skyNames {
+                SkyOverlayView(sky: sky, fieldOfView: camera.fieldOfView, aspect: camera.sensorAspect, zoom: previewZoom)
+                    .ignoresSafeArea()
+            }
             VStack(spacing: 0) {
                 topBar
                 HStack(alignment: .top) { hud; Spacer(); loupeView }
@@ -42,6 +50,14 @@ struct ContentView: View {
         }
         .foregroundStyle(Color(red: 1, green: 0.55, blue: 0.55))
         .tint(.red)
+        .onAppear { if skyNames { sky.start() } }
+        .onChange(of: skyNames) { _, on in
+            if on { sky.start() } else { sky.stop() }
+        }
+        .onChange(of: phase) { _, p in // .inactive (ex.: pedido de permissão) não desliga
+            if p == .background { sky.stop() }
+            if p == .active && skyNames { sky.start() }
+        }
         .sheet(isPresented: $showDiag) { DiagnosticsView().environmentObject(camera) }
         .onCameraCaptureEvent { event in // botões de volume (e Controle da Câmera)
             if event.phase == .ended { shutter() }
@@ -64,6 +80,8 @@ struct ContentView: View {
             .padding(.horizontal, 6)
             .background(.black.opacity(0.5), in: Capsule())
             Spacer()
+            Button { skyNames.toggle() } label: { Image(systemName: "sparkles").opacity(skyNames ? 1 : 0.4) }
+                .accessibilityLabel("Nomes dos astros")
             Button { night.toggle() } label: { Image(systemName: night ? "moon.fill" : "moon") }
             Button { showDiag = true } label: { Image(systemName: "info.circle") }
         }
@@ -81,6 +99,7 @@ struct ContentView: View {
             if camera.shotsTotal > 0 && camera.shotsDone < camera.shotsTotal {
                 Text("● foto \(camera.shotsDone + 1)/\(camera.shotsTotal)")
             }
+            if skyNames { SkyWarningView(sky: sky) }
         }
         .font(.system(size: 11, design: .monospaced))
         .shadow(color: .black, radius: 2)
@@ -176,6 +195,7 @@ struct ContentView: View {
                 ForEach(ReticleStyle.allCases) { Text($0.rawValue).tag($0.rawValue) }
             }
             Toggle("Lupa de foco", isOn: $loupeOn)
+            Toggle("Nomes dos astros", isOn: $skyNames)
         }
     }
 
